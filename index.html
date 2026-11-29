@@ -63,7 +63,7 @@ details{background:var(--sf);border:1px solid var(--bd);border-radius:12px;paddi
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 html{overflow-x:hidden}body{overflow-wrap:anywhere}
 img,svg,video,iframe,canvas{max-width:100%;height:auto}
-header{min-height:64px}header div{min-width:0}header b,header small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header small{font-size:13px}
+header{min-height:64px}header div{min-width:0}header b,header small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header small{display:block;font-size:13px}
 button,.btn,input,select,summary,nav a,.chip,#lang,#menu{min-height:44px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:2px 0}
 #lang,#menu{min-width:44px;padding:0 12px;font-size:16px}
@@ -72,13 +72,27 @@ nav a,.chip{display:inline-flex;align-items:center;font-size:16px;padding:0 16px
 .mu,label{font-size:16px}label{margin:12px 0 4px}
 .mc dl{font-size:15px}
 footer{font-size:15px}
+@media(max-width:520px){header small{display:none}header b{font-size:17px}header{gap:8px;padding:10px 12px}}
 @media(max-width:720px){#menu{display:inline-flex}
  nav{display:none;flex-direction:column;position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 64px);z-index:6;max-height:calc(100vh - 90px);overflow-y:auto;padding:10px 12px;box-shadow:0 12px 24px #0006}
  nav.open{display:flex}nav a{border-radius:12px;margin:2px 0}
  .hero h1{font-size:28px}.deco{display:none}main{padding:14px}}
+@keyframes hbg{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+@keyframes sweep{from{transform:translateX(-150%) skewX(-20deg)}to{transform:translateX(450%) skewX(-20deg)}}
+@keyframes rise{0%{transform:translateY(20px) scale(.6);opacity:0}25%{opacity:.9}100%{transform:translateY(-70px) scale(1.1);opacity:0}}
+@keyframes bar{to{background-position:200% 0}}
+header{overflow:hidden;background:linear-gradient(110deg,#0f6b3a,#0a4a29,#14914f,#0a4a29,#0f6b3a);background-size:300% 100%;animation:hbg 14s ease-in-out infinite}
+header>:not(.sp){position:relative;z-index:1}
+header::before{content:"";position:absolute;top:0;bottom:0;left:0;width:30%;background:linear-gradient(90deg,transparent,#ffffff30,transparent);animation:sweep 6s ease-in-out infinite;z-index:0}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#d9a520,#fff3c4,#d9a520,transparent);background-size:200% 100%;animation:bar 3s linear infinite;z-index:2}
+.sp{position:absolute;bottom:0;width:6px;height:6px;border-radius:50%;background:#ffd86b;opacity:0;animation:rise 6s linear infinite;pointer-events:none;z-index:0}
+.hl{position:relative;width:52px;height:52px;display:grid;place-items:center;flex:none}
+.hl::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(#d9a520,transparent 35%,#d9a520 60%,transparent 90%);animation:spin 4s linear infinite}
+.hl img{position:relative;animation:glow 2.6s infinite}
+header b{background:linear-gradient(90deg,#fff 35%,#ffe9a8 50%,#fff 65%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 4s linear infinite}
 footer{text-align:center;color:var(--mu);font-size:13px;padding:20px 16px 30px}
 </style></head><body>
-<header><img data-logo alt="Logo"><div><b>A A Support for Haske</b><small data-i="sub"></small></div><button id="lang">HA</button><button id="menu" aria-label="Menu" aria-expanded="false">☰</button></header>
+<header><i class="sp" style="left:10%;animation-delay:0s"></i><i class="sp" style="left:28%;animation-delay:-2s;animation-duration:7s"></i><i class="sp" style="left:48%;animation-delay:-4s;width:4px;height:4px"></i><i class="sp" style="left:66%;animation-delay:-1s;animation-duration:8s"></i><i class="sp" style="left:82%;animation-delay:-3s;width:5px;height:5px"></i><span class="hl"><img data-logo alt="Logo"></span><div><b>A A Support for Haske</b><small data-i="sub"></small></div><button id="lang">HA</button><button id="menu" aria-label="Menu" aria-expanded="false">☰</button></header>
 <nav id="nav"></nav>
 <i class="deco d1"></i><i class="deco d2"></i><i class="deco d3"></i>
 <main>
@@ -299,6 +313,7 @@ function show(){$("nav").classList.remove("open");var h=(location.hash||"#home")
  TABS.concat(["cdetail"]).forEach(function(x){$(x).classList.toggle("on",x===h)});
  document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.dataset.t===nh)});
  $("count").textContent=mem.length;window.scrollTo(0,0);if(h==="community")members();}
+document.addEventListener("click",function(e){if(!e.target.closest("nav")&&!e.target.closest("#menu"))$("nav").classList.remove("open"),$("menu").setAttribute("aria-expanded","false")});
 $("menu").onclick=function(){var o=$("nav").classList.toggle("open");this.setAttribute("aria-expanded",o)};
 $("lang").onclick=function(){L=L==="ha"?"en":"ha";try{localStorage.setItem(LK,L)}catch(e){}apply()};
 function fields(){var v=function(i){return $(i).value.trim()};return{name:v("name"),phone:v("phone"),gender:v("gender"),occ:v("occ"),state:v("state"),lga:v("lga"),ward:v("ward"),pu:v("pu"),date:new Date().toLocaleDateString("en-GB")}}
