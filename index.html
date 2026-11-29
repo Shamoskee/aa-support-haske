@@ -61,14 +61,29 @@ section.on>*{animation:fadeUp .55s both}section.on>*:nth-child(2){animation-dela
 details{background:var(--sf);border:1px solid var(--bd);border-radius:12px;padding:12px 16px;margin-bottom:8px}summary{cursor:pointer;font-weight:600}
 #cmsg{font:16px system-ui}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+html{overflow-x:hidden}body{overflow-wrap:anywhere}
+img,svg,video,iframe,canvas{max-width:100%;height:auto}
+header{min-height:64px}header div{min-width:0}header b,header small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}header small{font-size:13px}
+button,.btn,input,select,summary,nav a,.chip,#lang,#menu{min-height:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:2px 0}
+#lang,#menu{min-width:44px;padding:0 12px;font-size:16px}
+#menu{display:none;background:transparent;color:#fff;border:1px solid #ffffffaa;border-radius:12px;font-size:22px;cursor:pointer;align-items:center;justify-content:center}
+nav a,.chip{display:inline-flex;align-items:center;font-size:16px;padding:0 16px}
+.mu,label{font-size:16px}label{margin:12px 0 4px}
+.mc dl{font-size:15px}
+footer{font-size:15px}
+@media(max-width:720px){#menu{display:inline-flex}
+ nav{display:none;flex-direction:column;position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top,0px) + 64px);z-index:6;max-height:calc(100vh - 90px);overflow-y:auto;padding:10px 12px;box-shadow:0 12px 24px #0006}
+ nav.open{display:flex}nav a{border-radius:12px;margin:2px 0}
+ .hero h1{font-size:28px}.deco{display:none}main{padding:14px}}
 footer{text-align:center;color:var(--mu);font-size:13px;padding:20px 16px 30px}
 </style></head><body>
-<header><img data-logo alt="Logo"><div><b>A A Support for Haske</b><small data-i="sub"></small></div><button id="lang">HA</button></header>
+<header><img data-logo alt="Logo"><div><b>A A Support for Haske</b><small data-i="sub"></small></div><button id="lang">HA</button><button id="menu" aria-label="Menu" aria-expanded="false">☰</button></header>
 <nav id="nav"></nav>
 <i class="deco d1"></i><i class="deco d2"></i><i class="deco d3"></i>
 <main>
 <section id="home">
- <div class="hero"><i class="blob b1"></i><i class="blob b2"></i><div class="lw"><img data-logo alt="Logo"></div><h1 data-i="h1"></h1><p data-i="hp"></p><a class="btn" href="#register" data-i="reg_free"></a></div>
+ <div class="hero"><i class="blob b1"></i><i class="blob b2"></i><div class="lw"><img data-logo alt="Logo"></div><h1 data-i="h1"></h1><p data-i="hp"></p><p style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:0"><a class="btn" href="#register" data-i="reg_free"></a><a class="btn" style="background:#25D366;color:#fff" target="_blank" rel="noopener" href="https://chat.whatsapp.com/FN8R0AMLZ2O4pGY5q0WAQ8?s=cl&amp;p=i&amp;iam=2" data-i="wa_join"></a></p></div>
  <div class="mqw"><div class="mqi"><span data-i="mq"></span><span data-i="mq"></span></div></div>
  <h2 data-i="why"></h2>
  <div class="grid">
@@ -92,9 +107,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:20px 16px 30px}
  <div class="box">
   <div class="row"><div><label data-i="l_name"></label><input id="name" autocomplete="name"></div>
   <div><label data-i="l_phone"></label><input id="phone" type="tel" autocomplete="tel"></div></div>
-  <div class="row"><div><label data-i="l_email"></label><input id="email" type="email"></div>
-  <div><label data-i="l_gender"></label><select id="gender"><option value="Male" data-i="male"></option><option value="Female" data-i="female"></option></select></div></div>
-  <div class="row"><div><label data-i="l_dob"></label><input id="dob" type="date"></div>
+  <div class="row"><div><label data-i="l_gender"></label><select id="gender"><option value="Male" data-i="male"></option><option value="Female" data-i="female"></option></select></div>
   <div><label data-i="l_occ"></label><input id="occ"></div></div>
   <h3 style="margin-top:16px" data-i="loc"></h3>
   <div class="row"><div><label data-i="l_state"></label><input id="state" value="Adamawa"></div>
@@ -109,8 +122,9 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:20px 16px 30px}
 <section id="card">
  <h2 data-i="n_card"></h2>
  <div id="cardbox"></div>
+ <div id="cardimg"></div>
  <div class="box"><h3 data-i="ft"></h3>
-  <label data-i="fl"></label><input id="find" placeholder="AASH-2026-0001">
+  <label data-i="gp"></label><input id="fphone" type="tel" autocomplete="tel"><label data-i="gn"></label><input id="fname" autocomplete="name">
   <p style="margin:10px 0 0"><button class="btn" id="findbtn" data-i="fb"></button></p><p id="fmsg" class="err"></p></div>
 </section>
 
@@ -134,6 +148,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:20px 16px 30px}
 
 <section id="community">
  <h2 data-i="n_comm"></h2>
+ <p><a class="btn" style="background:#25D366;color:#fff" target="_blank" rel="noopener" href="https://chat.whatsapp.com/FN8R0AMLZ2O4pGY5q0WAQ8?s=cl&amp;p=i&amp;iam=2" data-i="wa_join"></a></p>
  <h3 data-i="ld"></h3>
  <div class="grid">
   <div class="card"><b>Alh Sani Mohammed Adamu</b><div class="mu" data-i="r1"></div></div>
@@ -148,7 +163,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:20px 16px 30px}
 <section id="contact">
  <h2 data-i="ct"></h2>
  <div class="grid" id="cinfo"></div>
- <div class="box"><h3 data-i="cm"></h3>
+ <div class="box" id="cform"><h3 data-i="cm"></h3>
   <label data-i="cn1"></label><input id="cname"><label data-i="cm1"></label><textarea id="cmsg" rows="4"></textarea>
   <p><a class="btn" id="cwa" target="_blank" rel="noopener" data-i="wa_send"></a> <a class="btn" id="cem" target="_blank" rel="noopener" data-i="em_send"></a></p></div>
  <h3 data-i="faq"></h3>
@@ -172,6 +187,7 @@ footer{text-align:center;color:var(--mu);font-size:13px;padding:20px 16px 30px}
 <script>
 /* WhatsApp number for the Chat button, digits only with country code, e.g. 2348012345678. Leave empty to show a Share button instead. */
 var WHATSAPP="";
+var WA_GROUP="https://chat.whatsapp.com/FN8R0AMLZ2O4pGY5q0WAQ8?s=cl&p=i&iam=2";
 /* Contact details shown on the Contact page. Leave empty to hide. */
 var CONTACT_PHONE="",CONTACT_EMAIL="";
 var SHEET_URL="https://script.google.com/macros/s/AKfycbwfDdGMxiZ6AY5fBCh0yidnMRIsuQOW6n3zdkbe6Zt6ymEbzqrIFDEfKsNFlBA97del5w/exec";
@@ -186,7 +202,7 @@ cnt:"member(s) registered on this device",
 rt:"Free Registration",rn:"No payment required. Fields marked * are needed.",l_name:"Full name *",l_phone:"Phone number *",l_email:"Email",l_gender:"Gender",male:"Male",female:"Female",l_dob:"Date of birth",l_occ:"Occupation",loc:"Location & polling details",l_state:"State *",l_lga:"Local Government Area *",l_ward:"Ward *",l_pu:"Polling Unit *",go:"Register & get my card",
 e1:"Please fill in all fields marked *.",e2:"Enter a valid phone number.",e3:"This phone number is already registered.",
 mem:"Member",cs:"State",cl:"LGA",cw:"Ward",cp:"Polling Unit",cj:"Joined",shot:"Take a screenshot to save your card.",
-ft:"Find a card",fl:"Membership number",fb:"Show card",fe:"No member found with that number on this device.",nocard:"No card yet. Register free to get yours.",
+ft:"Get my card",fl:"",fb:"Get my card",fe:"No card found. Check your phone number and name.",fw:"Looking…",e1x:"Please enter your phone number and full name.",gp:"Phone number",gn:"Full name (as you registered)",dl:"Download my card",hold:"If it did not download, press and hold the image and choose Save.",wa_join:"Join our WhatsApp group",ci_group:"WhatsApp group",join:"Tap to join",nocard:"No card yet. Register free to get yours.",
 f_all:"All",f_on:"Ongoing",f_up:"Upcoming",f_done:"Completed",cn:"Announcements will be posted here by the leadership.",nocamp:"Nothing here yet.",
 at:"About Us & History",
 ap1:"<b>A A Support for Haske and Self Development Initiative Co-operative Union Ltd, Adamawa State</b> was established in 2026 to promote human capacity building in our communities and to raise the perception and worldview of its members and the general public, in view of rapid changes in technology and almost every area of human endeavour.",
@@ -204,7 +220,7 @@ cnt:"memba da aka yi wa rajista a wannan na’ura",
 rt:"Rajista Kyauta",rn:"Babu kuɗin da ake biya. Wuraren da aka yi wa alamar * wajibi ne.",l_name:"Cikakken suna *",l_phone:"Lambar waya *",l_email:"Imel",l_gender:"Jinsi",male:"Namiji",female:"Mace",l_dob:"Ranar haihuwa",l_occ:"Sana’a",loc:"Wurin zama da bayanan rumfar zaɓe",l_state:"Jiha *",l_lga:"Ƙaramar Hukuma *",l_ward:"Mazaɓa *",l_pu:"Rumfar Zaɓe *",go:"Yi rajista, a ba ni kati",
 e1:"Da fatan a cika dukkan wuraren da aka yi wa alamar *.",e2:"A shigar da lambar waya mai inganci.",e3:"An riga an yi rajista da wannan lambar waya.",
 mem:"Memba",cs:"Jiha",cl:"Ƙaramar Hukuma",cw:"Mazaɓa",cp:"Rumfar Zaɓe",cj:"Ranar shiga",shot:"Ɗauki hoton allo don adana katinka.",
-ft:"Nemo kati",fl:"Lambar memba",fb:"Nuna kati",fe:"Ba a sami memba mai wannan lambar a wannan na’ura ba.",nocard:"Ba ka da kati tukuna. Yi rajista kyauta don samun naka.",
+ft:"Samu katinka",fl:"",fb:"Samu katina",fe:"Ba a sami kati ba. Duba lambar wayarka da sunanka.",fw:"Ana nema…",e1x:"Da fatan a shigar da lambar waya da cikakken suna.",gp:"Lambar waya",gn:"Cikakken suna (kamar yadda ka yi rajista)",dl:"Saukar da katina",hold:"Idan bai sauka ba, danna ka riƙe hoton ka zaɓi Ajiye.",wa_join:"Shiga rukunin WhatsApp ɗinmu",ci_group:"Rukunin WhatsApp",join:"Danna don shiga",nocard:"Ba ka da kati tukuna. Yi rajista kyauta don samun naka.",
 f_all:"Duka",f_on:"Mai gudana",f_up:"Mai zuwa",f_done:"An kammala",cn:"Shugabanni ne za su rika sanya sanarwa a nan.",nocamp:"Babu komai a nan tukuna.",
 at:"Game Da Mu & Tarihi",
 ap1:"<b>A A Support for Haske and Self Development Initiative Co-operative Union Ltd, Jihar Adamawa</b> an kafa ta a shekarar 2026 domin bunƙasa ƙarfin ɗan adam a cikin al’ummominmu, da ɗaga tunani da fahimtar duniya na membobinta da jama’a baki ɗaya, saboda saurin sauyin fasaha a kusan kowane fanni na rayuwar ɗan adam.",
@@ -236,41 +252,56 @@ function renderStats(){var j=STATS;if(!j)return;
  var ks=Object.keys(j.weeks||{}).sort().reverse().slice(0,6),mx=Math.max.apply(null,ks.map(function(k){return j.weeks[k]}).concat([1]));
  $("stats").style.display="block";$("cbox").style.display="none";
  $("stats").innerHTML='<div class="mrow"><div><div class="mu">'+t("st_total")+'</div><b style="font-size:36px;color:var(--pr)" data-n="'+j.total+'">'+j.total+'</b></div><div><div class="mu">'+t("st_week")+'</div><b style="font-size:36px;color:var(--pr)" data-n="'+(j.thisWeek||0)+'" data-p="+">+'+(j.thisWeek||0)+'</b></div></div>'+(ks.length?'<div class="mu" style="margin:10px 0 4px">'+t("st_prev")+'</div>'+ks.map(function(k){return '<div style="display:flex;align-items:center;gap:8px;font-size:13px"><span style="width:84px">'+k+'</span><span style="height:10px;border-radius:5px;background:var(--pr);width:'+Math.round(j.weeks[k]/mx*60)+'%"></span><b>'+j.weeks[k]+'</b></div>'}).join(""):"");animateNums()}
-function drawContact(){var r=[["📍",t("ci_addr"),"No 4, Dampa Street, State Locust, Adamawa State, Nigeria",""]];
+function drawContact(){var r=[["📍",t("ci_addr"),"No 4, Dampa Street, State Locust, Adamawa State, Nigeria",""],["💬",t("ci_group"),t("join"),WA_GROUP]];
  if(CONTACT_PHONE)r.push(["📞",t("ci_phone"),CONTACT_PHONE,"tel:"+CONTACT_PHONE]);
  if(WHATSAPP)r.push(["💬","WhatsApp","+"+WHATSAPP,"https://wa.me/"+WHATSAPP]);
  if(CONTACT_EMAIL)r.push(["✉️",t("ci_mail"),CONTACT_EMAIL,"mailto:"+CONTACT_EMAIL]);
  $("cinfo").innerHTML=r.map(function(x){var b='<div style="font-size:28px">'+x[0]+'</div><div class="mu">'+x[1]+'</div><b>'+esc(x[2])+'</b>';return x[3]?'<a class="card" style="display:block;text-decoration:none;color:inherit" href="'+esc(x[3])+'" target="_blank" rel="noopener">'+b+'</a>':'<div class="card">'+b+'</div>'}).join("");updContact()}
 function updContact(){var txt=($("cname").value?t("cn1")+": "+$("cname").value+"\n":"")+$("cmsg").value;
  $("cwa").href="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(txt);
- $("cem").style.display=CONTACT_EMAIL?"inline-block":"none";$("cem").href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("A A Support for Haske")+"&body="+encodeURIComponent(txt)}
+ $("cform").style.display=(WHATSAPP||CONTACT_EMAIL)?"block":"none";$("cwa").style.display=WHATSAPP?"inline-flex":"none";$("cem").style.display=CONTACT_EMAIL?"inline-flex":"none";$("cem").href="mailto:"+CONTACT_EMAIL+"?subject="+encodeURIComponent("A A Support for Haske")+"&body="+encodeURIComponent(txt)}
 var ANIM=true;
 function animateNums(){document.querySelectorAll("[data-n]").forEach(function(e){var to=+e.dataset.n,p0=e.dataset.p||"";if(!ANIM||matchMedia("(prefers-reduced-motion:reduce)").matches){e.textContent=p0+to;return}var t0=performance.now();(function f(n){var p=Math.min(1,(n-t0)/1000);e.textContent=p0+Math.round(to*p);if(p<1)requestAnimationFrame(f)})(t0)});ANIM=false}
 function loadStats(){if(typeof SHEET_URL==="undefined"||!SHEET_URL)return;
  fetch(SHEET_URL).then(function(r){return r.json()}).then(function(j){if(typeof j.total==="number"){STATS=j;renderStats()}}).catch(function(){})}
-function cardHTML(m){return '<div class="mc"><img src="'+LOGO+'" alt=""><div class="t">A A Support for Haske · '+t("mem")+'</div><div class="n">'+esc(m.name)+'</div><div class="no">'+esc(m.no)+'</div><dl><dt>'+t("cs")+'</dt><dd>'+esc(m.state)+'</dd><dt>'+t("cl")+'</dt><dd>'+esc(m.lga)+'</dd><dt>'+t("cw")+'</dt><dd>'+esc(m.ward)+'</dd><dt>'+t("cp")+'</dt><dd>'+esc(m.pu)+'</dd><dt>'+t("cj")+'</dt><dd>'+esc(m.date)+'</dd></dl><div class="m">“To Change the Narratives”</div></div><p class="mu" style="text-align:center">'+t("shot")+'</p>'}
+function cardHTML(m){return '<div class="mc"><img src="'+LOGO+'" alt=""><div class="t">A A Support for Haske · '+t("mem")+'</div><div class="n">'+esc(m.name)+'</div><div class="no">'+esc(m.no)+'</div><dl><dt>'+t("cs")+'</dt><dd>'+esc(m.state)+'</dd><dt>'+t("cl")+'</dt><dd>'+esc(m.lga)+'</dd><dt>'+t("cw")+'</dt><dd>'+esc(m.ward)+'</dd><dt>'+t("cp")+'</dt><dd>'+esc(m.pu)+'</dd><dt>'+t("cj")+'</dt><dd>'+esc(m.date)+'</dd></dl><div class="m">“To Change the Narratives”</div></div><p style="text-align:center"><button class="btn" id="dlbtn">'+t("dl")+'</button></p>'}
 function srBox(m){var c=["AASH",m.name,m.phone,m.email,m.gender,m.dob,m.occ,m.state,m.lga,m.ward,m.pu,m.date].map(function(x){return String(x||"").replace(/\|/g,"/")}).join("|");
  return '<div class="box"><h3>'+t("sr_t")+'</h3><p class="mu">'+t("sr_d")+'</p><textarea readonly rows="3" onclick="this.select()">'+esc(c)+'</textarea><p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent(c)+'">'+t("sr_w")+'</a></p></div>'}
-function drawCard(){if(!cur&&mem.length)cur=mem[mem.length-1];$("cardbox").innerHTML=cur?cardHTML(cur)+(cur.no.indexOf("AASH-P-")===0?srBox(cur):""):'<p class="mu">'+t("nocard")+'</p>'}
+function rr(x,a,b,w,h,r){x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.closePath()}
+function fit(x,s,w){s=String(s||"");while(x.measureText(s).width>w&&s.length>1)s=s.slice(0,-1);return s}
+function dlCard(m){var cv=document.createElement("canvas");cv.width=900;cv.height=560;var x=cv.getContext("2d"),im=new Image();
+ function go(){var g=x.createLinearGradient(0,0,900,560);g.addColorStop(0,"#0f6b3a");g.addColorStop(1,"#0a4a29");
+  rr(x,6,6,888,548,36);x.fillStyle=g;x.fill();x.lineWidth=8;x.strokeStyle="#d9a520";x.stroke();
+  x.fillStyle="#d9a520";x.font="bold 26px system-ui,Arial";x.fillText("A A SUPPORT FOR HASKE · "+t("mem").toUpperCase(),50,80);
+  x.fillStyle="#fff";x.font="bold 50px system-ui,Arial";x.fillText(fit(x,m.name,640),50,185);
+  x.fillStyle="#d9a520";x.font="bold 40px ui-monospace,Menlo,monospace";x.fillText(m.no,50,245);
+  x.font="28px system-ui,Arial";[[t("cs"),m.state],[t("cl"),m.lga],[t("cw"),m.ward],[t("cp"),m.pu],[t("cj"),m.date]].forEach(function(r,i){var y=310+i*42;x.fillStyle="#ffffffaa";x.fillText(r[0],50,y);x.fillStyle="#fff";x.fillText(fit(x,r[1],520),330,y)});
+  x.fillStyle="#d9a520";x.font="italic 26px system-ui,Arial";x.fillText("“To Change the Narratives”",50,525);
+  if(im.complete&&im.naturalWidth){x.save();x.beginPath();x.arc(790,110,70,0,7);x.closePath();x.clip();x.fillStyle="#fff";x.fillRect(720,40,140,140);x.drawImage(im,720,40,140,140);x.restore()}
+  cv.toBlob(function(b){if(!b)return;var u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download="AASH-card-"+m.no+".png";document.body.appendChild(a);a.click();a.remove();
+   $("cardimg").innerHTML='<img src="'+u+'" alt="" style="border-radius:12px"><p class="mu">'+t("hold")+'</p>'},"image/png")}
+ im.onload=go;im.onerror=go;im.src=LOGO}
+function drawCard(){if(!cur&&mem.length)cur=mem[mem.length-1];$("cardbox").innerHTML=cur?cardHTML(cur)+(cur.no.indexOf("AASH-P-")===0?srBox(cur):""):'<p class="mu">'+t("nocard")+'</p>';var b=$("dlbtn");if(b)b.onclick=function(){dlCard(cur)};$("cardimg").innerHTML=""}
 function members(){$("members").innerHTML=mem.length?mem.slice().reverse().map(function(m){return '<div class="card"><b>'+esc(m.name)+'</b><div class="mu">'+esc(m.lga)+' · '+esc(m.ward)+'</div></div>'}).join(""):'<p class="mu">'+t("first")+'</p>'}
 function camps(){var f=[["all","f_all"],["on","f_on"],["up","f_up"],["done","f_done"]];
  $("chips").innerHTML=f.map(function(x){return '<button class="chip'+(flt===x[0]?" on":"")+'" data-f="'+x[0]+'">'+t(x[1])+'</button>'}).join("");
  var r=CAMP.map(function(c,i){return{c:c,i:i}}).filter(function(o){return flt==="all"||o.c.s===flt});
  $("camplist").innerHTML=r.length?r.map(function(o){return '<a class="card" href="#campaign-'+o.i+'" style="display:block;text-decoration:none;color:inherit"><span class="tag">'+t(ST[o.c.s])+'</span><h3>'+esc(o.c[L][0])+'</h3><p class="mu">'+esc(o.c[L][1])+'</p><b style="color:var(--pr);font-size:14px">'+t("more")+'</b></a>'}).join(""):'<p class="mu">'+t("nocamp")+'</p>'}
-function drawDetail(i){var c=CAMP[i],w="https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(c[L][0]+" - A A Support for Haske");
- $("cdbody").innerHTML='<div class="card"><span class="tag">'+t(ST[c.s])+'</span><h2>'+esc(c[L][0])+'</h2><p>'+esc(c[L][1])+'</p><p>'+esc(c[L][2])+'</p><p class="mu"><b>'+t("when")+':</b> '+t("tba")+'</p><p><a class="btn" href="#register">'+t("reg_free")+'</a> <a class="btn" target="_blank" rel="noopener" href="'+w+'">'+t(WHATSAPP?"wa_chat":"wa_share")+'</a></p></div>'}
+function drawDetail(i){var c=CAMP[i],w=WHATSAPP?"https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(c[L][0]+" - A A Support for Haske"):WA_GROUP;
+ $("cdbody").innerHTML='<div class="card"><span class="tag">'+t(ST[c.s])+'</span><h2>'+esc(c[L][0])+'</h2><p>'+esc(c[L][1])+'</p><p>'+esc(c[L][2])+'</p><p class="mu"><b>'+t("when")+':</b> '+t("tba")+'</p><p><a class="btn" href="#register">'+t("reg_free")+'</a> <a class="btn" target="_blank" rel="noopener" href="'+w+'">'+t(WHATSAPP?"wa_chat":"wa_join")+'</a></p></div>'}
 $("chips").onclick=function(e){var f=e.target.dataset&&e.target.dataset.f;if(f){flt=f;camps()}};
 function apply(){document.documentElement.lang=L==="ha"?"ha":"en";
  document.querySelectorAll("[data-i]").forEach(function(e){e.innerHTML=t(e.dataset.i)});
  $("lang").textContent=L==="ha"?"EN":"HA";$("msg").textContent="";$("fmsg").textContent="";
  drawCard();members();camps();renderStats();drawContact();$("count").textContent=mem.length}
-function show(){var h=(location.hash||"#home").slice(1),cm=/^campaign-(\d+)$/.exec(h),nh;
+function show(){$("nav").classList.remove("open");var h=(location.hash||"#home").slice(1),cm=/^campaign-(\d+)$/.exec(h),nh;
  if(cm&&CAMP[+cm[1]]){h="cdetail";nh="campaigns";drawDetail(+cm[1])}else{if(TABS.indexOf(h)<0)h="home";nh=h}
  TABS.concat(["cdetail"]).forEach(function(x){$(x).classList.toggle("on",x===h)});
  document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.dataset.t===nh)});
  $("count").textContent=mem.length;window.scrollTo(0,0);if(h==="community")members();}
+$("menu").onclick=function(){var o=$("nav").classList.toggle("open");this.setAttribute("aria-expanded",o)};
 $("lang").onclick=function(){L=L==="ha"?"en":"ha";try{localStorage.setItem(LK,L)}catch(e){}apply()};
-function fields(){var v=function(i){return $(i).value.trim()};return{name:v("name"),phone:v("phone"),email:v("email"),gender:v("gender"),dob:v("dob"),occ:v("occ"),state:v("state"),lga:v("lga"),ward:v("ward"),pu:v("pu"),date:new Date().toLocaleDateString("en-GB")}}
+function fields(){var v=function(i){return $(i).value.trim()};return{name:v("name"),phone:v("phone"),gender:v("gender"),occ:v("occ"),state:v("state"),lga:v("lga"),ward:v("ward"),pu:v("pu"),date:new Date().toLocaleDateString("en-GB")}}
 async function addDb(m){var c=DB.doc("meta/counter"),sn=await c.get(),n=(sn.exists?(sn.data().n||0):0)+1;
  m.seq=n;m.no="AASH-2026-"+("0000"+n).slice(-4);await DB.doc("members/m"+n).set(m);await c.set({n:n});return m}
 $("go").onclick=async function(){
@@ -288,11 +319,16 @@ $("go").onclick=async function(){
   if(!m.no)m.no="AASH-P-"+("0000"+(mem.length+1)).slice(-4);
   mem.push(m);save()}
  cur=m;$("msg").textContent="";
- ["name","phone","email","dob","occ","ward","pu"].forEach(function(i){$(i).value=""});
+ ["name","phone","occ","ward","pu"].forEach(function(i){$(i).value=""});
  drawCard();location.hash="#card";};
-$("findbtn").onclick=function(){var q=$("find").value.trim().toUpperCase();
- var m=mem.filter(function(x){return x.no===q})[0];
- if(m){$("fmsg").textContent="";cur=m;drawCard()}else $("fmsg").textContent=t("fe");};
+$("findbtn").onclick=async function(){var ph=$("fphone").value.trim(),nm=$("fname").value.trim();$("fmsg").textContent="";
+ if(!ph||!nm){$("fmsg").textContent=t("e1x");return}
+ var d=function(x){return String(x).replace(/\D/g,"").slice(-10)},tk=function(x){return String(x).toLowerCase().split(/\s+/).filter(Boolean)},a=tk(nm),ok=function(n){var b=tk(n);return a.some(function(w){return w.length>2})&&a.every(function(w){return b.indexOf(w)>=0})};
+ var m=mem.filter(function(x){return d(x.phone)===d(ph)&&ok(x.name)})[0];
+ if(!m&&typeof SHEET_URL!=="undefined"&&SHEET_URL){$("findbtn").disabled=true;$("fmsg").textContent=t("fw");
+  try{var r=await fetch(SHEET_URL+"?phone="+encodeURIComponent(ph)+"&name="+encodeURIComponent(nm));var j=await r.json();if(j.found)m=j.m}catch(e){}
+  $("findbtn").disabled=false;$("fmsg").textContent=""}
+ if(m){cur=m;drawCard()}else $("fmsg").textContent=t("fe")};
 function drawAdmin(){var q=$("asearch").value.trim().toLowerCase(),f=$("aflt").value;
  var r=RM.filter(function(m){return(!f||m.lga===f)&&(!q||[m.name,m.phone,m.ward,m.pu,m.no].join(" ").toLowerCase().indexOf(q)>=0)});
  $("atotal").textContent=RM.length;var c={};RM.forEach(function(m){c[m.lga]=(c[m.lga]||0)+1});
